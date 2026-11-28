@@ -6,6 +6,49 @@ import os
 # Load trained model
 model = joblib.load("placement_model.pkl")
 
+# Education Cover Page Design
+st.set_page_config(
+    page_title="Student Placement Prediction AI",
+    page_icon="🎓",
+    layout="centered"
+)
+
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #e3f2fd, #ffffff);
+}
+.hero {
+    background: linear-gradient(120deg, #123b70, #2879b9);
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+}
+.cap {
+    font-size: 75px;
+}
+.hero h1 {
+    color: white;
+    font-size: 32px;
+}
+.hero p {
+    color: white;
+    font-size: 17px;
+}
+</style>
+
+<div class="hero">
+    <div class="cap">🎓</div>
+    <h1>Student Placement Prediction AI</h1>
+    <p>Empowering Students Through Education and Artificial Intelligence</p>
+    <p>Predict Your Career Opportunities</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.write("")
+
+
 st.title("🎓 Student Placement Prediction")
 st.write("Enter student details to predict placement.")
 
