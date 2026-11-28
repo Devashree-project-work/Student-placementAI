@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
 # Load trained model
 model = joblib.load("placement_model.pkl")
