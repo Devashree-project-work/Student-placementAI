@@ -3,41 +3,36 @@ import pandas as pd
 import joblib
 import os
 
-# Load trained model
-model = joblib.load("placement_model.pkl")
-
-# Education Cover Page Design
 st.set_page_config(
     page_title="Student Placement Prediction AI",
     page_icon="🎓",
     layout="centered"
 )
 
+# Theme-friendly CSS
 st.markdown("""
 <style>
-.stApp {
-    background: linear-gradient(135deg, #e3f2fd, #ffffff);
-}
 .hero {
     background: linear-gradient(120deg, #123b70, #2879b9);
     padding: 35px;
     border-radius: 20px;
     text-align: center;
-    color: white;
+    color: white !important;
+}
+.hero h1, .hero p, .hero div {
+    color: white !important;
 }
 .cap {
     font-size: 75px;
 }
-.hero h1 {
-    color: white;
-    font-size: 32px;
-}
-.hero p {
-    color: white;
-    font-size: 17px;
-}
 </style>
+""", unsafe_allow_html=True)
 
+# Load trained model
+model = joblib.load("placement_model.pkl")
+
+# Education Cover Page
+st.markdown("""
 <div class="hero">
     <div class="cap">🎓</div>
     <h1>Student Placement Prediction AI</h1>
@@ -47,7 +42,6 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.write("")
-
 
 st.title("🎓 Student Placement Prediction")
 st.write("Enter student details to predict placement.")
@@ -88,5 +82,4 @@ if st.button("Predict Placement"):
     prediction = model.predict(input_data)
 
     st.subheader("Prediction Result")
-
     st.write(prediction[0])
